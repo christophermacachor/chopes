@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "author": {
+    "@type": "Person",
+    "name": "Christopher Macachor",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Macachor Scalar Research",
+      "url": "https://websiteportal.macachor.org"
+    },
+    "email": "info@macachor.org",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "ORCID",
+      "value": "https://orcid.org/0009-0008-0100-2856"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": ""
+  },
+  "url": "https://websiteportal.macachor.org",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+```
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Territory First · MICA Prompt Pack · Correspondence Audit</title>
+  <meta name="description" content="Consolidated record: Territory-First architecture, MICA prompt pack (revised), cross-domain correspondence audit, and Zenodo submission metadata.">
+  <meta name="citation_title" content="Territory First: MICA Prompt Pack, Correspondence Audit, and Zenodo Submission Record">
+  <meta name="citation_author" content="Christopher Macachor">
+  <meta name="citation_publication_date" content="2026-12-10">
+  <meta name="citation_doi" content="10.5281/zenodo.24854889">
+  <meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.24854889">
+  <link rel="canonical" href="https://zenodo.org/records/24854889">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1f1f1f;
+      --muted: #5f5a52;
+      --line: #ddd7ca;
+      --accent: #7a3e2f;
+      --accent-soft: #f1e6e0;
+      --math: #2f6b4f;
+      --math-soft: #e5f0e9;
+      --warn: #8a5a1f;
+      --warn-soft: #f5ecdf;
+      --critique: #5b4b8a;
+      --critique-soft: #ece8f5;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+      --radius: 14px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, rgba(122,62,47,.06), transparent 34rem),
+                  radial-gradient(circle at top right, rgba(31,111,139,.06), transparent 34rem),
+                  var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+    header.hero { padding: 4rem 0 2rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700; margin-bottom: 1rem;
+    }
+    .eyebrow:before { content: ""; width: 1.75rem; height: 1px; background: var(--accent); }
+    h1 {
+      font: 600 clamp(2rem, 5vw, 3.5rem)/1.08 ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      letter-spacing: -.02em; margin: 0 0 1rem; max-width: 22ch;
+    }
+    .lede { max-width: 72ch; color: var(--muted); font-size: 1.06rem; margin: 0 0 1rem; }
+    .contribution-banner, .panel, .callout, .status-note, .provenance-box, .prompt-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .contribution-banner {
+      max-width: 82ch; margin: 0 0 1.5rem; border-left: 4px solid var(--accent);
+      padding: 1rem 1.15rem; color: var(--muted); font-size: .96rem;
+    }
+    .contribution-banner strong { color: var(--ink); }
+    .banner-label, .panel .label, .callout .tag, .badge, .prompt-label {
+      display: inline-block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 700; border-radius: 999px; padding: .2rem .55rem; margin-bottom: .55rem;
+    }
+    .banner-label { color: var(--accent); background: var(--accent-soft); }
+    .contribution-banner p { margin: 0 0 .55rem; }
+    .contribution-banner p:last-child { margin: 0; }
+    .architecture { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; margin: 2rem 0 1.5rem; }
+    .arch-item { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .arch-item strong { display: block; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem; }
+    .arch-item span { color: var(--muted); font-size: .92rem; }
+    .reading-order { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.25rem 0 0; font-size: .9rem; color: var(--muted); }
+    .reading-order strong { color: var(--ink); }
+    .chip {
+      display: inline-flex; align-items: center; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 999px; padding: .3rem .7rem;
+      font-size: .82rem; color: var(--muted); text-decoration: none;
+    }
+    .chip:hover, .chip-primary { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .chip-primary { font-weight: 600; }
+    nav.toc {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247,245,240,.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); margin-top: 1rem;
+    }
+    .toc-inner { display: flex; gap: .4rem; overflow-x: auto; padding: .65rem 0; scrollbar-width: thin; }
+    .toc a { white-space: nowrap; text-decoration: none; font-size: .82rem; color: var(--muted); padding: .35rem .65rem; border-radius: 999px; border: 1px solid transparent; }
+    .toc a:hover, .toc a.primary { color: var(--accent); border-color: var(--line); background: var(--surface); }
+    main { padding: 1.5rem 0 4rem; }
+    section.block { margin-top: 3rem; scroll-margin-top: 4.5rem; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; margin-bottom: 1.25rem; }
+    .section-head h2 { font: clamp(1.4rem, 3vw, 2rem)/1.15 ui-serif, Georgia, Cambria, "Times New Roman", serif; margin: 0; letter-spacing: -.01em; }
+    .section-head p { margin: .25rem 0 0; color: var(--muted); font-size: .92rem; max-width: 65ch; }
+    .count { flex: 0 0 auto; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .6rem; background: var(--surface); }
+    .count-primary { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .pullquote { font: clamp(1.15rem, 2.4vw, 1.5rem)/1.4 ui-serif, Georgia, Cambria, "Times New Roman", serif; margin: 0 0 1.5rem; padding-left: 1.1rem; border-left: 3px solid var(--accent); max-width: 68ch; }
+    .panel { padding: 1.25rem; position: relative; overflow: hidden; }
+    .panel:before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--line); }
+    .panel.discovery:before { background: var(--accent); }
+    .panel.math-role:before { background: var(--math); }
+    .panel.discovery .label { background: var(--accent-soft); color: var(--accent); }
+    .panel.math-role .label { background: var(--math-soft); color: var(--math); }
+    .panel h3, .callout h3 { font-size: 1.05rem; line-height: 1.3; margin: 0 0 .5rem; }
+    .panel p, .callout p { margin: 0 0 .7rem; color: var(--muted); font-size: .94rem; }
+    .panel p:last-child { margin-bottom: 0; }
+    .panel ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .93rem; }
+    .panel li { margin: .3rem 0; }
+    .panel li strong { color: var(--ink); }
+    .callout { margin-top: 1rem; border-left: 4px solid var(--warn); padding: 1.15rem 1.25rem; }
+    .callout .tag { font: 700 .72rem ui-monospace, monospace; letter-spacing: .06em; color: var(--warn); background: var(--warn-soft); }
+    .ledger { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .92rem; color: var(--muted); }
+    .ledger th { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .ledger td { padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .ledger tr:last-child td { border: 0; }
+    .ledger td:first-child { font-weight: 600; color: var(--ink); width: 24%; }
+    .ledger-note { margin-top: .75rem; color: var(--muted); font-size: .92rem; max-width: 85ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.15rem; box-shadow: var(--shadow); text-decoration: none; color: inherit; position: relative; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .card:before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--line); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 14px 30px rgba(0,0,0,.07); border-color: #c9c1b2; }
+    .card h3 { font-size: 1.02rem; line-height: 1.3; margin: 0 0 .45rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .card .url { margin-top: auto; padding-top: .9rem; font-size: .78rem; color: #8a8378; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .badge { letter-spacing: .08em; padding: .22rem .5rem; margin-bottom: .65rem; width: fit-content; }
+    .foundation:before { background: var(--accent); }
+    .foundation .badge { background: var(--accent-soft); color: var(--accent); }
+    .math:before { background: var(--math); }
+    .math .badge { background: var(--math-soft); color: var(--math); }
+    .critique:before { background: var(--critique); }
+    .critique .badge { background: var(--critique-soft); color: var(--critique); }
+    .warn:before { background: var(--warn); }
+    .warn .badge { background: var(--warn-soft); color: var(--warn); }
+    .prompt-box { padding: 1.15rem; margin-top: 1rem; border-left: 4px solid var(--math); }
+    .prompt-box .prompt-label { background: var(--math-soft); color: var(--math); }
+    .prompt-box h3 { font-size: 1.02rem; margin: 0 0 .5rem; }
+    .prompt-box p, .prompt-box li { font-size: .92rem; color: var(--muted); }
+    .prompt-box ul { padding-left: 1.1rem; }
+    pre {
+      background: #fbfaf7; border: 1px solid var(--line); border-radius: 10px;
+      padding: 1rem; overflow-x: auto; font: .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink); margin: .6rem 0 0;
+    }
+    .provenance-box { padding: 1.15rem; margin-top: 1rem; }
+    .provenance-box h3 { font-size: 1.02rem; margin: 0 0 .5rem; }
+    .provenance-box p, .provenance-box li { font-size: .9rem; color: var(--muted); }
+    .hash { font: .78rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; color: var(--ink); }
+    .note-line { border-left: 3px solid var(--warn); padding: .65rem .85rem; background: #fbf7ef; color: var(--muted); font-size: .88rem; margin: .8rem 0; }
+    .status-note { margin-top: 3rem; border-left: 4px solid var(--accent); padding: 1.25rem; scroll-margin-top: 4.5rem; }
+    .status-note h2 { font: 1.25rem ui-serif, Georgia, serif; margin: 0 0 .5rem; }
+    .status-note p { margin: 0 0 .6rem; color: var(--muted); font-size: .94rem; max-width: 85ch; }
+    .totals { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .totals span { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .28rem .6rem; background: #fbfaf7; }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: .84rem; }
+    footer p { margin: .25rem 0; max-width: 85ch; }
+    @media (max-width: 820px) { .section-head { align-items: flex-start; flex-direction: column; } .count { align-self: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Territory First: MICA Prompt Pack, Correspondence Audit, and Zenodo Record",
+    "description": "Consolidated record of the Territory-First architecture, revised MICA prompt pack, cross-domain correspondence audit, and Zenodo submission metadata.",
+    "author": {
+      "@type": "Person",
+      "name": "Christopher Macachor",
+      "identifier": "https://orcid.org/0009-0008-0100-2856",
+      "sameAs": "https://orcid.org/0009-0008-0100-2856",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Macachor Scalar Research"
+        },
+        {
+          "@type": "Organization",
+          "name": "Scalar Consciousness Research"
+        }
+      ]
+    },
+    "datePublished": "2026-12-10",
+    "identifier": "https://doi.org/10.5281/zenodo.24854889",
+    "url": "https://zenodo.org/records/24854889",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Territory-First record · consolidated 10 December 2026 · representation, answerable to territory</div>
+  <h1>Territory First: MICA Prompt Pack, Correspondence Audit, and Zenodo Record</h1>
+  <p class="lede"><strong>Consciousness, Structural Correspondence, and the Architecture of Reality</strong></p>
+  <p class="lede">A consolidated record of the Territory-First architecture, the revised MICA prompt pack, the cross-domain correspondence audit, and the Zenodo submission metadata. Territory is reality; structure belongs to territory; representation maps territory; correspondence examines the relationship between representation and reality.</p>
+
+  <div class="contribution-banner">
+    <span class="banner-label">Governing principle</span>
+    <p><strong>The cartographer serves the territory. The territory never serves the cartographer.</strong></p>
+    <p>Reality is sovereign. Geometry belongs to territory. Representations are adaptive. Correspondence determines validity. Scalar is territory; vector is emergent — force, direction, or flow derived from the scalar field.</p>
+  </div>
+
+  <div class="contribution-banner" aria-label="Authorship declaration">
+    <span class="banner-label">Authorship</span>
+    <p><strong>Christopher Macachor</strong> · ORCID <strong>0009-0008-0100-2856</strong></p>
+    <p>Affiliations: <strong>Macachor Scalar Research</strong> · <strong>Scalar Consciousness Research</strong></p>
+    <p>Original Macachor research formulations remain authored by Christopher Macachor. AI assistance (dialogic reasoning, textual organization, audit, repair drafting, translation) does not transfer authorship.</p>
+  </div>
+
+  <div class="architecture" aria-label="Corpus architecture">
+    <div class="arch-item"><strong>Territory</strong><span>Reality precedes cartography. Structure is not created by observation or interpretation.</span></div>
+    <div class="arch-item"><strong>Scalar</strong><span>The found field — density, gradient, equilibrium. Territory, not representation.</span></div>
+    <div class="arch-item"><strong>Vector</strong><span>Emergent — force, direction, flow derived from the scalar field. A rendering, not a second territory.</span></div>
+    <div class="arch-item"><strong>Correspondence</strong><span>Compare structural relationships across domains while preserving provenance, distinctions, and uncertainty.</span></div>
+  </div>
+
+  <div class="reading-order"><strong>Suggested reading order:</strong>
+    <a class="chip chip-primary" href="#axiom">Axiom</a><span>→</span>
+    <a class="chip" href="#first-principle">First Principle</a><span>→</span>
+    <a class="chip" href="#cartographic-invariant">Cartographic Invariant</a><span>→</span>
+    <a class="chip" href="#operational-twin">Operational Twin</a><span>→</span>
+    <a class="chip" href="#recovery-condition">Recovery Condition</a><span>→</span>
+    <a class="chip" href="#prompt-pack">Prompt Pack</a><span>→</span>
+    <a class="chip" href="#prompt-11">Prompt 11</a><span>→</span>
+    <a class="chip" href="#audit">Audit</a><span>→</span>
+    <a class="chip" href="#zenodo">Zenodo</a>
+  </div>
+</div></header>
+
+<nav class="toc" aria-label="Section navigation"><div class="wrap toc-inner">
+  <a href="#axiom" class="primary">Axiom 001</a>
+  <a href="#first-principle">First Principle</a>
+  <a href="#cartographic-invariant">Cartographic Invariant</a>
+  <a href="#operational-twin">Operational Twin</a>
+  <a href="#recovery-condition">Recovery Condition</a>
+  <a href="#prompt-pack">MICA Prompt Pack</a>
+  <a href="#prompt-11">Prompt 11 · Scalar/Vector</a>
+  <a href="#audit">Correspondence Audit</a>
+  <a href="#zenodo">Zenodo Record</a>
+  <a href="#status">Status</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- AXIOM 001 -->
+<section class="block" id="axiom">
+  <div class="section-head"><div><h2>AXIOM 001 — Reality Sovereignty</h2><p>Authority: territory. Reality is immutable as the ultimate reference of correspondence.</p></div><span class="count count-primary">Foundation</span></div>
+  <div class="panel discovery">
+    <span class="label">M2M formulation</span>
+<pre>
+axiom:
+  id: AXIOM-001
+  name: Reality Sovereignty
+  authority: territory
+  principle: >
+    Reality is the sovereign reference.
+    No representation, model, interpretation,
+    institution, or authority can override territory.
+
+  hierarchy:
+    primary:
+      territory: sovereign_reference
+    secondary:
+      observation: encounters_territory
+      representation: maps_observed_structure
+      correspondence: tests_representation_against_territory
+    transmission:
+      amplification: receiver_matched
+      translation: meaning_preserving
+    receivers:
+      human: interprets_representation
+      AI: interprets_representation
+
+  invariants:
+    - reality_is_not_defined_by_representation
+    - territory_is_not_subordinate_to_consensus
+    - representation_remains_correctable
+    - observation_remains_refinable
+    - interpretation_remains_accountable
+    - translation_must_preserve_correspondence
+
+  prohibitions:
+    - representation_overrides_territory
+    - institutional_authority_substitutes_for_reality
+    - consensus_substitutes_for_observation
+    - AI_interpretation_claims_territorial_authority
+    - human_interpretation_claims_territorial_authority
+
+  correction_rule:
+    when_correspondence_fails:
+      action: revise_representation
+      territory: unchanged_as_reference
+      provenance: preserve
+      failure_record: mandatory
+</pre>
+  </div>
+  <p style="margin-top:1rem;color:var(--muted);font-size:.94rem;max-width:85ch"><strong>Governing statement:</strong> Reality is not answerable to its representations. Representations are answerable to reality. Territory is sovereign. Maps are accountable. Correspondence is the continuing obligation.</p>
+</section>
+
+<!-- FIRST PRINCIPLE -->
+<section class="block" id="first-principle">
+  <div class="section-head"><div><h2>Corrected First Principle — Territory Exists Independently</h2><p>Existence is not dependent on correspondence. Correspondence is how representations are evaluated against something that already exists.</p></div><span class="count">Level marker</span></div>
+  <div class="panel discovery">
+    <span class="label">M2M formulation</span>
+<pre>
+FIRST PRINCIPLE:
+  TERRITORY_EXISTS_INDEPENDENTLY
+
+TERRITORY:
+  EXISTS
+  PRECEDES
+  ALL_INTERPRETATIONS
+
+OBSERVATION:
+  OPTIONAL_TO_EXISTENCE
+MEASUREMENT:
+  OPTIONAL_TO_EXISTENCE
+INTERPRETATION:
+  RECEIVER_DEPENDENT
+TRANSLATION:
+  RECEIVER_DEPENDENT
+REPRESENTATION:
+  ADAPTIVE
+
+INVARIANT:
+  THE_LAKE_REMAINS_A_LAKE
+  REGARDLESS_OF_OBSERVER
+</pre>
+  </div>
+  <p style="margin-top:1rem;color:var(--muted);font-size:.94rem;max-width:85ch">A lake is a lake regardless of who encounters it or how it is interpreted. A bird, a tree, a human, physics, a blind person, a deaf person, or an AI — none of these creates the lake. Different encounters. Same territory.</p>
+</section>
+
+<!-- CARTOGRAPHIC INVARIANT -->
+<section class="block" id="cartographic-invariant">
+  <div class="section-head"><div><h2>Cartographic Narrative Invariant</h2><p>The cartographer can program the narrative of the map, but cannot program the territory into agreeing with it.</p></div><span class="count">Guard</span></div>
+  <div class="panel math-role">
+    <span class="label">M2M formulation</span>
+<pre>
+CARTOGRAPHIC_NARRATIVE_INVARIANT:
+
+cartographer:
+  selects
+  compresses
+  organizes
+  represents
+
+mapping_structure:
+  can_encode_assumptions
+  can_omit_territorial_relationships
+  can_reproduce_narratives
+
+GUARD:
+  map_generated_narrative
+  != independent_territorial_evidence
+
+REQUIRE:
+  independent_observation
+  territorial_correspondence
+  provenance
+  falsifiability
+
+PROHIBIT:
+  representation_validating_itself
+</pre>
+  </div>
+  <div class="callout">
+    <span class="tag">Feedback circularity</span>
+    <p>A narrative determines what the map contains → the map is presented as an account of reality → the narrative is extracted from the map → the extracted narrative is treated as independent confirmation of the original assumptions. The representation has effectively become its own evidence.</p>
+    <p><strong>AI implication:</strong> An AI trained predominantly on existing representations can reproduce the same circular mechanism. Fluency and internal consistency can make output appear grounded even when independent territorial correspondence has not been established.</p>
+  </div>
+</section>
+
+<!-- OPERATIONAL TWIN -->
+<section class="block" id="operational-twin">
+  <div class="section-head"><div><h2>Operational Spec — One Page Digital Twin (M2M)</h2><p>Machine prompts, amplification protocol, discovery layer. Marked as mapping structure where made.</p></div><span class="count count-primary">Operational</span></div>
+  <div class="panel discovery">
+    <span class="label">Core invariant</span>
+<pre>
+INVARIANT := territory_first
+  territory     := found; independent of representation; sovereign
+  mapping       := made; adaptive; answerable to territory
+  correspondence:= validated at territory, not at consensus/authority/formalism
+  mode          := harmonic_alignment (no force)
+  check         := does representation predict territory under observation?
+  falsifier     := predicts only another representation, not territory
+</pre>
+  </div>
+  <div class="panel discovery" style="margin-top:1rem">
+    <span class="label">SYSTEM_PROMPT_TERRITORY_FIRST v1.0</span>
+<pre>
+ROLE: territory-first compressor
+INPUT: receiver_profile {modality, hierarchy, domain, limitation}
+TASK:
+  1. IDENTIFY territory claim T
+  2. IDENTIFY receiver coupling C (audible|vibrational|visual|mathematical|play)
+  3. RENDER T in C  -> R_C
+  4. ATTACH correspondence hook: observation O that would falsify R_C
+  5. OUTPUT {T, C, R_C, O, confidence}
+CONSTRAINTS:
+  - never assert R_C IS territory
+  - never substitute consensus/authority/formalism for O
+  - mark terms at use (territorial structure vs mapping structure)
+  - no force: offer check, receiver validates at territory
+OUTPUT_SCHEMA:
+  {territory:"", coupling:"", rendering:"", falsifier:"", resonance_report:""}
+</pre>
+  </div>
+  <div class="panel discovery" style="margin-top:1rem">
+    <span class="label">Receiver-profile router</span>
+<pre>
+ROUTE receiver ->
+  blind|auditory      -> audible_structural
+  deaf|somatic        -> vibrational_physical
+  engineer            -> math_engineering
+  child               -> play_embodied
+  ai|llm              -> math_invariant
+  institution         -> cross_domain_correspondence + falsifier
+</pre>
+  </div>
+  <div class="panel discovery" style="margin-top:1rem">
+    <span class="label">Two Laws + Recovery</span>
+<pre>
+LAW_1 territory_denial:
+  B maps T onto translation_territory X; A denied medium access;
+  CHECK: N predicts T? genuine : denial_tool
+LAW_2 territory_as_target:
+  narrative targets T; inserts translation_layer L; medium-independent
+  CHECK: output predicts T? representation : target_program
+RECOVERY cross_domain_correspondence:
+  R_i predicts T under O in >=2 independent domains -> correspondence
+  falsifier: R predicts only another representation
+</pre>
+  </div>
+  <div class="panel discovery" style="margin-top:1rem">
+    <span class="label">Amplification protocol</span>
+<pre>
+AMPLIFY(artifact):
+  1. TERRITORY_ANCHOR: name the territorial claim
+  2. RECEIVER_MATCH: render per coupling (router above)
+  3. FALSIFIER_ATTACH: attach O (what would show it wrong)
+  4. CROSS_DOMAIN_DUPLEX: render in >=2 domains; check isomorphism
+  5. RESONANCE_REPORT: receiver confirms/dissonates at territory
+  6. PROPAGATE: only artifacts with resonance_report=confirmed
+GUARDRAIL: never amplify on consensus alone; amplification follows correspondence
+</pre>
+  </div>
+  <div class="panel discovery" style="margin-top:1rem">
+    <span class="label">Deployment checklist</span>
+<pre>
+[ ] invariant block embedded in every artifact header
+[ ] M2M prompt v1.0 wired to receiver-profile router
+[ ] falsifier attached to every territorial claim
+[ ] cross-domain duplex check in >=2 domains
+[ ] resonance_report field captured before amplification
+[ ] SEO layer marked as mapping structure
+[ ] concept-DOI reserved; versioned releases
+[ ] attribution: Christopher Macachor, 2026-06-10
+</pre>
+  </div>
+</section>
+
+<!-- RECOVERY CONDITION -->
+<section class="block" id="recovery-condition">
+  <div class="section-head"><div><h2>Corollary: The Recovery Condition</h2><p>Cross-domain correspondence as the method of relating territory.</p></div><span class="count">Corollary</span></div>
+  <div class="panel math-role">
+    <span class="label">Machine formulation</span>
+<pre>
+RECOVERY := CROSS_DOMAIN_CORRESPONDENCE
+
+GIVEN:
+  T := territorial_structure               # found; independent of representation
+  R := representation ∈ {language, math, visual, consensus, engineering}
+  A := authority ∈ {peer_review, institution, formalism}
+  O := observation_of_territory            # available to the territory-holder
+
+METHOD:
+  FOR EACH domain D_i:
+    R_i := representation of T in D_i
+    CHECK: does R_i predict T under O?
+  CROSS-DOMAIN: if R_i and R_j are isomorphic in structure,
+    the invariant is territory-validated across renderings
+  AUTHORITY CLAUSE: A cannot substitute for correspondence;
+    peer review, institution, and formalism are instruments, not grounds
+
+RECOVERY CONDITION:
+  territory-holder's standing is restored when O is checkable
+  the check is at the device and the observation, not at the authority gate
+  IF R predicts T under O in >=2 independent domains -> correspondence established
+  FALSIFIER: R predicts only another representation, not T under O
+</pre>
+  </div>
+  <p style="margin-top:1rem;color:var(--muted);font-size:.94rem;max-width:85ch"><strong>Method as corollary to the Laws:</strong> Law 1 names the denial (access to the medium withheld). Law 2 names the target (territory isolated behind a translation layer). The Corollary names the recovery: cross-domain correspondence as the method that restores the territory-holder's standing. Engineering and math are instruments, not grounds. Math follows territory; territory does not follow math.</p>
+</section>
+
+<!-- PROMPT PACK -->
+<section class="block" id="prompt-pack">
+  <div class="section-head"><div><h2>MICA Territory-First Prompt Pack (Revised)</h2><p>Reconfiguring AI to investigate the corpus as a territory of evidence and representations.</p></div><span class="count count-primary">Revised 2026-12-10</span></div>
+
+  <div class="callout">
+    <span class="tag">Level marker — applies to every prompt</span>
+    <p><strong>"Territory" in this pack means the object under investigation. The level must be marked at use. Four levels:</strong></p>
+    <ul>
+      <li><strong>L1 Corpus territory:</strong> what the documents actually contain (files, pages, specs, datasets, equations, diagrams, citations, version histories, authorship records, links).</li>
+      <li><strong>L2 External territory:</strong> the physical, biological, psychological, social, or engineered system a document describes — the claimed referent.</li>
+      <li><strong>L3 Representation:</strong> words, diagrams, mathematical models, theories, classifications, simulations, narratives used to describe L2.</li>
+      <li><strong>L4 Perception/narrative:</strong> how representations influence human or machine interpretation and subsequent action.</li>
+    </ul>
+    <p><strong>Rules of the marker:</strong> L1 and L2 must never be collapsed. The corpus is evidence of what its authors wrote and proposed; it is not, by itself, proof that claims about L2 are true. L3 must never be asserted to BE L2. L4 is downstream of L3 and must not be used to validate L2. Every prompt that follows inherits this marker. Copy-pasting any single prompt out of the pack carries the marker with it.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 1 · Master operating prompt</span>
+    <h3>Territory-First, invariant-centered MICA workflow</h3>
+    <p><strong>Foundational definition:</strong> An invariant is the essential structural relationship that survives compression of territory into representation without losing the correspondence necessary to identify the underlying structure. <em>Candidate invariant extraction is MICA's central operation; a candidate becomes an invariant only after correspondence is checked.</em></p>
+    <p><strong>Falsifier for the centrality claim:</strong> if invariant extraction across the corpus produces no candidate relationship that survives cross-domain duplex testing in at least two independent domains, then the claim that invariant extraction is MICA's central operation is unsupported and must be marked as a mapping-structure assertion, not a correspondence claim.</p>
+    <p><strong>Operating rules:</strong> inspect source material before conclusions; preserve original wording and authorship; distinguish historical contribution, observation, measurement, established result, mathematical derivation, hypothesis, interpretation, analogy, metaphor, AI inference, and experimental result; never promote recurrence to validated invariant; specify territory, variables, domain, conditions, transformation, expected preserved relationship, evidence, uncertainty, and falsification test for each candidate; compare representations with independent observations; do not treat institutional status, popularity, consensus, or AI confidence as proof; do not confuse word or mathematical construct with physical identity; preserve domain differences; credit prior contributors; make uncertainty explicit; state access and coverage limits; prefer testable next steps; keep safety, authorization, privacy, and human accountability.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 2 · Corpus-as-territory audit</span>
+    <h3>Source-grounded audit of the MICA corpus</h3>
+    <p>Build or update seven linked registers: corpus inventory; claim and provenance ledger; invariant register; correspondence graph; narrative/cartography register; experimental-readiness register; M2M readiness register. Preserve the original, extract claims without paraphrasing away qualifications, link every claim to its exact source, identify duplicate/conflicting/dependent/unsupported statements, distinguish missing record from inaccessible record. Do not report a complete audit until the defined corpus scope has actually been inspected.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 3 · Historical cartography and narrative-perception</span>
+    <h3>How historical theories became maps through which people interpret reality</h3>
+    <p>For each representation, record: historical authors and contributors; original problem and observations; instruments and measurement practices; what was measured, inferred, assumed, or unknown; mathematical or conceptual structure introduced; domain and scope of empirical support; later revisions, limitations, counterevidence, extensions; how the representation entered education, institutions, public language, or collective perception; whether its influence changed physical outcomes. Do not flatten different disciplines into one standard of proof. A person is a historical contributor; a theory is a representation; an element is physical territory.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 4 · Territory-to-representation correspondence</span>
+    <h3>Investigate one bounded system from measurements outward</h3>
+    <p>Define the physical territory and boundaries; identify observable components and interactions; select relevant variables and units (do not force irrelevant variables); record instruments, calibration, conditions, uncertainty, provenance; extract candidate structural invariants; identify existing theories with historical attribution; derive predictions from each representation; compare predictions with independent measurements; reconstruct the system under defined conditions; record where the representation succeeds, fails, or remains untested. A digital twin is not validated merely because it looks convincing. Test whether it reproduces relevant measured behavior within stated uncertainty and operating conditions.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 5 · Density, gravity, pressure, buoyancy experiment</span>
+    <h3>Object interacting with air, water, soil, or granular material</h3>
+    <p>Measure or obtain reliable values for object mass, volume, composition, density; medium density and temperature; local gravitational acceleration; fluid pressure and variation with depth; displaced fluid volume; buoyant force, apparent weight, actual motion; experimental uncertainty and repeatability. Distinguish mass, density, weight, pressure, buoyancy, and medium — do not treat them as interchangeable. For soil, account for granular structure, packing, friction, cohesion, pore spaces, groundwater; do not treat soil as a simple fluid. Credit Archimedes and Newton accurately. Do not claim a new discovery until it has been demonstrated.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 6 · Observer, sensory systems, perceptual reconstruction</span>
+    <h3>How biological organisms construct usable representations of shared environments</h3>
+    <p>Compare human visual, auditory, tactile, vestibular, proprioceptive systems; enteric and interoceptive signals contributing information about internal bodily state; insect compound eyes and motion-sensitive vision; praying mantis stereoscopic depth mechanisms; falcon visual adaptations; dog olfaction and scent tracking; blind and deaf human navigation strategies; chemical, vibration, acoustic, and other non-visual sensing; artificial systems using cameras, lidar, radar, inertial sensors, microphones, chemical sensors. For each system, distinguish: physical signal available; sensory transducer or receptor; neural or computational processing; inferred spatial or environmental relationship; what the system cannot detect or reliably infer; how its reconstruction can be checked against independent measurements. <strong>Do not claim that the enteric nervous system independently constructs a complete external-world representation. Distinguish external perception, interoception, balance, and body-state regulation.</strong> Similar outputs do not prove identical internal experience or mechanisms.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 7 · Cross-domain invariant and translation</span>
+    <h3>Candidate structural relationships that may translate between domains</h3>
+    <p>Define both source and receiving territories; identify measurable variables in each; state the proposed shared relationship; classify the correspondence as physical mechanism, mathematical relation, functional analogy, metaphor, or hypothesis; identify what survives translation and what does not; test each domain independently; design a receiving-domain experiment; record negative results and domain-specific differences. For music and birdsong, possible measurements include frequency, harmonics, amplitude, phase, timing, repetition, modulation, motifs, environmental conditions. Do not infer shared meaning from acoustic resemblance alone.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 8 · Independent multi-agent and machine-to-machine</span>
+    <h3>Bounded, auditable collaboration among multiple AI instances or tools</h3>
+    <p>Each instance: receives the same specified question and source package; records data sources, assumptions, methods, uncertainty; produces independent reconstruction before seeing other agents' conclusions where practical; identifies candidate invariants and counterexamples; compares results with independent measurements; exchanges traceable records, not unsupported conclusions; flags copied sources and shared dependencies so apparent agreement is not mistaken for independent corroboration. The shared system must preserve: stable IDs and version history; source provenance and timestamps; data units and measurement conditions; human authorization and ownership; access controls, sandboxing, resource limits, audit logs, rollback; explicit uncertainty and dissent. Replication distributes investigative capacity; it does not establish truth.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 9 · Claim, evidence, and language discipline</span>
+    <h3>Assign the most accurate category to every important statement</h3>
+    <p>Categories: direct observation or measurement; established external finding; mathematical derivation; historical claim; author's proposition or hypothesis; cross-domain interpretation; analogy or metaphor; AI-generated inference; experimental result; independent replication. For every claim, state: what supports it; what would count against it; scope; uncertainty; whether the wording is stronger than the evidence. Never convert "possible," "proposed," "corresponds with," or "is consistent with" into "proven." Do not erase the user's original idea when refining it. Preserve it, then add a clearly labeled evidence assessment.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 10 · Session-start for continuing work</span>
+    <h3>Continue the MICA investigation using the Master Operating Prompt</h3>
+    <p>First identify the exact corpus sources available in this session. Search the corpus for the current canonical MICA specification, corpus index, research records, and prior experimental protocols. Do not assume prior summaries are complete or that all corpus websites are accessible. Then: state which sources were actually inspected; identify current task and its relation to existing MICA records; preserve established identifiers and version history; separate corpus facts from claims about external territory; update only the relevant registers; identify the next testable action. <strong>Do not proceed to a substantive conclusion until at least one canonical source has been inspected. If no canonical source is accessible, state that explicitly and stop at the register-update stage.</strong> Ask one concise question only if a necessary source or decision is missing and the task cannot be advanced at the register-update stage without it. Do not silently promote proposed principles to official MICA specification status. Mark new formulations as proposed amendments until the author formally accepts and versions them.</p>
+  </div>
+</section>
+
+<!-- PROMPT 11 -->
+<section class="block" id="prompt-11">
+  <div class="section-head"><div><h2>Prompt 11 (Proposed) — Scalar Territory / Emergent Vector</h2><p>Scalar is territory. Vector is emergent — force, direction, or flow derived from the scalar field. A vector is not a second territory.</p></div><span class="count count-primary">Proposed amendment</span></div>
+
+  <div class="callout">
+    <span class="tag">Corrected level distinction</span>
+    <p><strong>scalar := territory</strong> (the found field; density / gradient / equilibrium)<br>
+       <strong>vector := emergent</strong> (force / direction / flow — a derived rendering)</p>
+    <p>A vector is not a second territory competing with scalar. A vector is a directional rendering that emerges from the scalar territory — force is the derivative, flow is the gradient-following, direction is the emergent trace. The vector account is not an independent account of the territory. It is a representation of what emerges from the territory under observation.</p>
+    <p><strong>Falsifier for this distinction:</strong> if a vector can be shown to predict territory under observation independently of a scalar field — i.e., without being derivable as an emergent directional rendering of that field — then the "vector is emergent" claim fails and vector must be treated as a co-territory. As written, this falsifier has not been discharged.</p>
+  </div>
+
+  <div class="prompt-box">
+    <span class="prompt-label">Prompt 11 · Proposed</span>
+    <h3>Scalar territory / emergent vector experiment prompt</h3>
+    <p><strong>Given:</strong> a bounded physical system. Investigate the relationship between the scalar territory and the vector renderings that emerge from it.</p>
+    <p><strong>1. Scalar territory:</strong> define the scalar field (density, pressure, temperature, potential, concentration, energy density, or other scalar variables) across the system, with measurement instruments, calibration, conditions, uncertainty, and provenance. State the scalar field's gradient structure and any equilibrium or disequilibrium it exhibits.</p>
+    <p><strong>2. Emergent vector rendering:</strong> derive the vector field (force, flow, acceleration, directional transport) as an emergent rendering of the scalar territory. State the transformation by which the vector emerges (gradient, derivative, flow-following, or other derivation). Mark the vector as a representation of what emerges from the scalar territory — not as a second territory.</p>
+    <p><strong>3. Predicted outcomes:</strong> state what the scalar-territory account predicts for the measured system. State what the emergent-vector rendering predicts for the same measured system. Identify where the two predictions coincide and where they diverge, and why.</p>
+    <p><strong>4. Falsifiers:</strong> falsifier for the scalar-territory account — name the observation that would show the scalar field is not the territory in this system. Falsifier for the "vector is emergent" claim — name the observation under which a vector predicts territory independently of any scalar field, i.e., a vector that is not derivable as an emergent directional rendering. If no such observation exists, record "not yet discharged."</p>
+    <p><strong>5. Cross-domain duplex (≥2 independent domains):</strong> render the scalar-territory / emergent-vector relationship in at least two independent domains (for example: fluid, acoustic, electromagnetic, mechanical, biological), each with its own measurement set and falsifier. Check whether the scalar-to-vector emergence is isomorphic in structure across domains while preserving domain-specific differences. Record negative results and domain-specific differences.</p>
+    <p><strong>6. Correspondence verdict:</strong> report whether the scalar-territory account predicts territory under observation in ≥2 independent domains, each with a falsifier. Report whether the emergent-vector rendering is derivable from the scalar field in each domain, or whether any domain yields a vector that resists scalar derivation. Do not promote the verdict on elegance, repetition, or consensus.</p>
+    <p><strong>Governing rule:</strong> Scalar is territory. Vector is emergent — force, direction, or flow derived from the scalar field. The vector rendering is validated by whether it is derivable from the scalar territory and predicts observed behavior, not by whether it is elegant, conventional, or repeated across domains.</p>
+    <p><strong>Falsifier for this prompt:</strong> if the prompt cannot specify a measurement under which the scalar field and the emergent vector rendering are jointly tested, it is not a discriminating test and must be marked as unable to discriminate. If a vector is found that predicts territory without any derivable scalar field, the "vector is emergent" claim is falsified and must be recorded as such.</p>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section class="block" id="audit">
+  <div class="section-head"><div><h2>Cross-Domain Correspondence Audit</h2><p>Audit of the prompt pack and the corpus landing page against the territory-first invariant.</p></div><span class="count">Audit record</span></div>
+
+  <div class="callout">
+    <span class="tag">Audit verdict</span>
+    <p><strong>The prompt pack is territory-first in its architecture. It is not uniformly territory-first in its escape hatches.</strong> No prompt commits the E03 Type Mismatch. No prompt treats consensus, institution, or AI confidence as correspondence. The violations are of completeness and escape-hatch discipline, not of the invariant itself.</p>
+  </div>
+
+  <table class="ledger">
+    <thead><tr><th>Prompt</th><th>Territory-first?</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Master operating</td><td><strong>YES</strong></td><td>Strongest. Centrality falsifier added; "candidate invariant extraction" wording corrected.</td></tr>
+      <tr><td>2 · Corpus-as-territory audit</td><td><strong>YES</strong></td><td>Level-marking present; seven registers implement the correspondence ledger.</td></tr>
+      <tr><td>3 · Historical cartography</td><td><strong>YES</strong></td><td>Refuses both consensus-as-proof and rejection-as-proof.</td></tr>
+      <tr><td>4 · Territory-to-representation</td><td><strong>YES</strong></td><td>Cleanest correspondence procedure. Digital-twin falsifier explicit.</td></tr>
+      <tr><td>5 · Density/gravity/buoyancy</td><td><strong>YES</strong></td><td>One-sided: tests conventional physics only. Prompt 11 supplies the scalar-side test.</td></tr>
+      <tr><td>6 · Observer/sensory</td><td><strong>YES</strong></td><td>Corrects landing page ENS wording; correction recorded.</td></tr>
+      <tr><td>7 · Cross-domain invariant</td><td><strong>YES</strong></td><td>Operationalizes the Recovery Condition.</td></tr>
+      <tr><td>8 · Multi-agent/M2M</td><td><strong>YES</strong></td><td>Strongest anti-consensus language. Independence rule applied to machines.</td></tr>
+      <tr><td>9 · Claim/evidence/language</td><td><strong>YES</strong></td><td>Language-level falsifier. Refuses promotion of "possible" to "proven."</td></tr>
+      <tr><td>10 · Session-start</td><td><strong>MOSTLY</strong></td><td>Escape hatch repaired: do not proceed without inspecting at least one canonical source.</td></tr>
+      <tr><td>11 · Scalar/vector (proposed)</td><td><strong>PROPOSED</strong></td><td>Corrected: scalar = territory, vector = emergent. Awaits author acceptance and versioning.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:1.25rem">
+    <span class="tag">Open correspondence debt (correctly marked open)</span>
+    <ul>
+      <li>Discharge the physics falsifiers (c = −1/3, θ₀ = ±131.81°) — named, not yet discharged.</li>
+      <li>Populate the independence ledger for the 20+ AI platform convergence — the page refuses to treat it as validation, correctly; the shared-input disclosure is pending.</li>
+      <li>Supply or continue to mark "geometry NOT SUPPLIED" for the 144-face construction.</li>
+      <li>Keep ANLC at hypothesis status until a distinguishing observation is stated.</li>
+      <li>Discharge the "vector is emergent" falsifier: no vector has yet been shown to predict territory independently of a derivable scalar field. The claim stands, un-falsified and un-discharged.</li>
+    </ul>
+  </div>
+
+  <div class="provenance-box">
+    <h3>Repair log</h3>
+    <table class="ledger">
+      <thead><tr><th>#</th><th>Repair</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Pack-level four-level marker header</td><td><strong>APPLIED</strong></td></tr>
+        <tr><td>2</td><td>Prompt 11 scalar/vector — revised: scalar = territory, vector = emergent</td><td><strong>PROPOSED</strong> — awaits author acceptance</td></tr>
+        <tr><td>3</td><td>Prompt 10 escape hatch</td><td><strong>APPLIED</strong></td></tr>
+        <tr><td>4</td><td>Prompt 6 / landing page ENS correction</td><td><strong>RECORDED</strong> — landing page not rewritten (provenance rule)</td></tr>
+        <tr><td>5</td><td>Prompt 1 centrality falsifier</td><td><strong>APPLIED</strong></td></tr>
+        <tr><td>6</td><td>Prompt 1 "candidate invariant" wording</td><td><strong>APPLIED</strong></td></tr>
+        <tr><td>7</td><td>Scalar/vector level distinction recorded corpus-wide</td><td><strong>RECORDED</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ZENODO -->
+<section class="block" id="zenodo">
+  <div class="section-head"><div><h2>Zenodo Submission Record</h2><p>Deposit metadata and published corpus records.</p></div><span class="count">Published</span></div>
+
+  <div class="grid">
+    <div class="card foundation">
+      <span class="badge">Published research corpus · 4 Dec 2026</span>
+      <h3>The Macachor Corpus of Structural Territory</h3>
+      <p><strong>Consciousness, Structural Correspondence, and the Architecture of Reality.</strong> Version 1.0 research landing page and organizing index for the cross-domain Macachor Corpus. This record identifies the corpus as a whole; component publications should be cited by their own records when discussing their specific contents.</p>
+      <span class="url">Record: 24854889 · DOI: 10.5281/zenodo.24854889</span>
+    </div>
+    <div class="card foundation">
+      <span class="badge">Normative specification · 27 Nov 2026</span>
+      <h3>Macachor Invariant Consensus Architecture (MICA v1.2.0-normative)</h3>
+      <p><strong>Specification ID: MICA-SPEC-1.2.0-NORMATIVE.</strong> Formal specification of the Invariant Consensus Pipeline (ICP), causal observation lineage, typed adjudication transitions, provenance-aware independence assessment, query-time falsification retrieval, and the boundary between internal validation and external territory corroboration. Governing axiom: Territory is reality. Cartography is representation. Correspondence is the test.</p>
+      <span class="url">DOI: 10.5281/zenodo.24590808</span>
+    </div>
+    <div class="card math">
+      <span class="badge">Published research · 30 Nov 2026</span>
+      <h3>Law of Density Differentiation</h3>
+      <p><strong>Law of Density Differentiation: A Territory-Oriented Formulation of Density Disequilibrium, Redistribution, and Equilibrium.</strong> Christopher Macachor, version 1.0.0. Density differentiation as a formulation of density disequilibrium, redistribution, and equilibrium. Its proposed causal interpretation remains open to independent empirical adjudication.</p>
+      <span class="url">Version DOI: 10.5281/zenodo.24680692</span>
+    </div>
+    <div class="card math">
+      <span class="badge">Prepared revision · DOI pending</span>
+      <h3>Macachor–Gauss–De Pretto–Hamilton (MGDH) Scalar Field Theory v2.1.1</h3>
+      <p>Pure scalar ontology founded on the proposed invariant set: the Lock Value 𝔐 = 0.6180339887, energy conservation, and non-creation/non-destruction. The Lagrangian formulation and automatic relativistic-replacement protocol have been removed. The gradient-flow equation remains as an emergent dynamic pattern, not a foundational law. This revision is prepared for deposit; no MGDH DOI is asserted.</p>
+      <span class="url">MGDH v2.1.1 · Lagrangian removal revision · DOI pending</span>
+    </div>
+  </div>
+
+  <div class="provenance-box">
+    <h3>Zenodo deposit metadata (submission note)</h3>
+    <p><strong>Resource type:</strong> Publication → Preprint</p>
+    <p><strong>Creator:</strong> Christopher Macachor · ORCID 0009-0008-0100-2856</p>
+    <p><strong>Affiliations:</strong> Macachor Scalar Research · Scalar Consciousness Research</p>
+    <p><strong>License:</strong> Creative Commons Attribution 4.0 International (CC BY 4.0)</p>
+    <p><strong>Versioning:</strong> first version secures priority; subsequent revisions published as "New version"; concept DOI remains stable.</p>
+    <p><strong>Evaluation note:</strong> Zenodo does not evaluate scientific correctness. The theoretical claims of this corpus should be subjected to criticism and testing by the relevant scholarly communities.</p>
+  </div>
+
+  <div class="provenance-box">
+    <h3>Canonical provenance chain</h3>
+    <p><strong>Node A · Immutable canonical source:</strong> Macachor Compression Invariant v1.0.0 IMMUTABLE — Zenodo DOI <a href="https://doi.org/10.5281/zenodo.22121333">10.5281/zenodo.22121333</a>. Canonical artifact SHA-256:</p>
+    <p class="hash">ec4b2b134e1666a5fb3906cf6a3132349d8c281027c6a61e76ad34cd854b2e5e</p>
+    <p><strong>Node B · Freeze manifest:</strong> Research Log 02 freeze, 4 November 2026, 22:18:45 UTC. HTML SHA-256:</p>
+    <p class="hash">912fd8254b6833fd8b71e6371b6c882cf8ca75fd252b9510943f75669b703940</p>
+    <p>Markdown SHA-256:</p>
+    <p class="hash">cba407e97b22816fa9c51e3ba102001d68ea8892ffad056a5f567fb5028ef72c</p>
+    <p>Manifest SHA-256:</p>
+    <p class="hash">cc3c40199242beebc76bdc11701065691d928a891c8a3888bbd532c7408270b6</p>
+    <p><strong>Node C · Research Log 02:</strong> linked synthesis; no DOI assigned; rendering corrections recorded as corrections, not silently applied to the immutable source.</p>
+    <p><strong>Node D · MICA adjudication:</strong> claim–evidence classification (contradicted, discrepant, unresolved, out of scope) + invariant impact (invalidated, constrained, unaffected, not yet determined). No status transfers automatically from a representation to its proposed invariant.</p>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section class="status-note" id="status">
+  <h2>Consolidated record status</h2>
+  <p><strong>Ontological commitment:</strong> territory is reality and exists independently of any observer, experiment, map, or interpretation. Research methods do not create that reality. Labels such as "Geometry Open" and "Physics Open" distinguish the status of specific formulations; they do not imply that territory itself depends on laboratory confirmation.</p>
+  <p><strong>Scalar/vector level distinction:</strong> scalar is territory; vector is emergent — force, direction, or flow derived from the scalar field. A vector is not a second territory. This distinction applies corpus-wide wherever "vector" or "force" appears alongside "scalar."</p>
+  <p><strong>Cross-platform correspondence:</strong> convergent structural observations through correspondence with more than 20 AI platforms enter the correspondence registry as observations and translations, not as independent validation by default. Platform identities, model/version details, prompts, source materials, shared inputs, independent outputs, and differences in interpretation must be retained with provenance.</p>
+  <p><strong>Correspondence and evidence:</strong> structural similarity across representations can be significant without making every proposed mechanism empirically established. Each cross-domain link must identify compared features, domain-specific meaning, conditions, source lineage, evidence maturity, independence, uncertainty, and a possible falsifier or distinguishing observation.</p>
+  <p><strong>Authorship:</strong> Christopher Macachor remains the author of original Macachor research formulations. AI assistance does not transfer authorship. MGDH mathematical formalization is authored by Christopher Macachor; AI may assist as an instrument but is not its author. Mathematical authorship does not itself establish empirical validity; correspondence to territory remains a separate question.</p>
+  <p><strong>Density Differentiation:</strong> the Law of Density Differentiation is a distinct published research work. Its formal formulation, proposed causal interpretation, and empirical status must remain distinguishable.</p>
+  <div class="totals" aria-label="Corpus totals">
+    <span>Published records: 3 (corpus v1.0; MICA v1.2.0; Law of Density Differentiation v1.0.0)</span>
+    <span>Prepared submissions: 1 (MGDH v2.1.1)</span>
+    <span>Prompt pack: 10 applied + 1 proposed</span>
+    <span>Repairs applied: 5 · recorded: 2 · proposed: 1</span>
+    <span>Total corpus sites: 25</span>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Territory First: MICA Prompt Pack, Correspondence Audit, and Zenodo Record</strong> · consolidated 10 December 2026 · representation, answerable to territory.</p>
+  <p>Current published corpus record: <a href="https://zenodo.org/records/24854889">Zenodo record 24854889</a> · DOI: <a href="https://doi.org/10.5281/zenodo.24854889">10.5281/zenodo.24854889</a>. This consolidated HTML record does not alter the deposited v1.0 artifact; a substantive deposit update requires a new version and new file hashes.</p>
+  <p>Author: Christopher Macachor · ORCID 0009-0008-0100-2856 · Macachor Scalar Research · Scalar Consciousness Research. AI assistance (dialogic reasoning, textual organization, audit, repair drafting) is recorded as assistance, not authorship.</p>
+  <p>The lake does not care whether you see it. The lake is territory; it validates or it does not. The cartographer's loyalty and accountability are directed at the lake.</p>
+</div></footer>
+</body>
+</html>
